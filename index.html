@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاطمة محمد الأهدل | ملف تعريفي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg-page: #0d131a;
+      --bg-outer: linear-gradient(145deg, #27445d 0%, #3b607e 50%, #243f56 100%);
+      --bg-card: #1b2430;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-body: #cbd5e1;
+      --accent: #d4a853;
+      --motto-bg: rgba(212, 168, 83, 0.1);
+      --motto-border: rgba(212, 168, 83, 0.32);
+      --icon-bg: #24303f;
+      --icon-hover: #334458;
+      --header-btn: #1c2632;
+      --badge-bg: #365573;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-mode {
+      --bg-page: #f1f5f9;
+      --bg-outer: linear-gradient(145deg, #cbd5e1 0%, #e2e8f0 50%, #cbd5e1 100%);
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-body: #334155;
+      --accent: #b4842c;
+      --motto-bg: rgba(180, 132, 44, 0.08);
+      --motto-border: rgba(180, 132, 44, 0.3);
+      --icon-bg: #f1f5f9;
+      --icon-hover: #e2e8f0;
+      --header-btn: #e2e8f0;
+      --badge-bg: #3b607e;
+      --shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 460px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--badge-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand-text h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      background-color: var(--header-btn);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .circle-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .outer-frame {
+      width: calc(100% - 32px);
+      max-width: 430px;
+      background: var(--bg-outer);
+      border-radius: 30px;
+      padding: 24px 20px;
+      margin: 8px 0 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-card {
+      background-color: var(--bg-card);
+      border-radius: 24px;
+      padding: 40px 26px 36px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .avatar-wrap {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      padding: 4px;
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .avatar-wrap svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .motto-box {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 9px 16px;
+      border-radius: 14px;
+      background-color: var(--motto-bg);
+      border: 1px solid var(--motto-border);
+      color: var(--accent);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .divider {
+      width: 44px;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 99px;
+      margin: 20px auto;
+    }
+
+    .bio {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-body);
+      margin-bottom: 30px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--icon-bg);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.15rem;
+      transition: all 0.2s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--icon-hover);
+      color: var(--text-primary);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-badge">ف</div>
+      <div class="brand-text">
+        <h2>فاطمة الأهدل</h2>
+        <span>FATIMA AL-AHDL</span>
+      </div>
+    </div>
+
+    <div class="actions-group">
+      <button class="circle-btn" id="themeToggle" title="تبديل المظهر">
+        <i class="fa-regular fa-sun" id="themeIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="outer-frame">
+    <section class="profile-card">
+      <div class="avatar-wrap">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة شخصية لامرأة يمنية منقبة">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#27445d" />
+              <stop offset="100%" stop-color="#1b2430" />
+            </linearGradient>
+            <linearGradient id="cloakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#141a23" />
+              <stop offset="100%" stop-color="#0b0f14" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="100" cy="100" r="100" fill="url(#bgGrad)" />
+          <path d="M45 168 Q100 152 155 168" fill="none" stroke="#d4a853" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+          <circle cx="100" cy="158" r="2.5" fill="#d4a853" />
+
+          <path d="M36 200 C40 144, 64 122, 100 122 C136 122, 160 144, 164 200 Z" fill="url(#cloakGrad)" />
+          <path d="M54 96 C54 54, 74 36, 100 36 C126 36, 146 54, 146 96 L154 152 L46 152 Z" fill="url(#cloakGrad)" />
+
+          <path d="M64 92 Q100 84 136 92 L134 114 Q100 108 66 114 Z" fill="#10151c" />
+          <line x1="65" y1="112" x2="135" y2="112" stroke="#d4a853" stroke-width="1.6" opacity="0.7" />
+
+          <path d="M71 99 Q82 91 93 99 Q82 106 71 99 Z" fill="#f8fafc" />
+          <circle cx="82" cy="99" r="4.2" fill="#2c221e" />
+          <circle cx="83.5" cy="97.5" r="1.4" fill="#ffffff" />
+
+          <path d="M107 99 Q118 91 129 99 Q118 106 107 99 Z" fill="#f8fafc" />
+          <circle cx="118" cy="99" r="4.2" fill="#2c221e" />
+          <circle cx="119.5" cy="97.5" r="1.4" fill="#ffffff" />
+
+          <path d="M70 91 Q82 86 93 90" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M107 90 Q118 86 130 91" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="name">فاطمة محمد الأهدل</h1>
+      <p class="role">معلّمة ومشرفة أكاديمية | الإنجليزية والعلوم والرياضيات</p>
+
+      <div class="motto-box">«أنا لها حتى أنالها؛ وإيمانٌ بأن الأثر يصنع الفارق.»</div>
+
+      <div class="divider"></div>
+
+      <p class="bio">
+        متخصصة في التدريس والإشراف الأكاديمي وتطوير المناهج والخطط العلاجية، وصناعة حلول تعليمية تبسّط التعلّم وتبني مهارات الطلاب.
+      </p>
+
+      <div class="social-links">
+        <a href="https://wa.me/967772987218" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://t.me/Fatimaalahdl" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://www.instagram.com/fatimaalahdl" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.net/@fatimaalahdl" target="_blank" rel="noopener" aria-label="Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://x.com/AlahdlF" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.linkedin.com/in/fatima-alahdl-103515385" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      themeIcon.className = isLight ? 'fa-regular fa-moon' : 'fa-regular fa-sun';
+    });
+  </script>
+</body>
+</html>
