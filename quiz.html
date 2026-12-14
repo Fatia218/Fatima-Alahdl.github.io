@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elev8 | اختبارات تحديد المستوى وجاهزية الأطفال</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f172a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title { font-size: 18px; font-weight: 800; }
+    .brand-sub { font-size: 13px; opacity: 0.92; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: 24px; }
+    .hero p { margin: 0; opacity: 0.95; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .test-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .test-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--primary); }
+
+    .exam-box {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 20px;
+    }
+
+    .exam-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .name-row { margin-bottom: 18px; }
+
+    .name-row input {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .option {
+      display: block;
+      padding: 8px 10px;
+      margin: 6px 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .result-box {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--accent);
+      color: #e2e8f0;
+      padding: 24px 16px;
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a { color: #93c5fd; }
+
+    @media print {
+      header, .nav-links, #tests-section, .exam-top, .name-row, .question, #submit-btn, footer {
+        display: none !important;
+      }
+      .result-box {
+        display: block !important;
+        border: 2px solid #1d4ed8;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo-box">E8</div>
+      <div>
+        <div class="brand-title">Elev8 — Learn 2 Lead</div>
+        <div class="brand-sub">اختبارات تحديد المستوى وجاهزية الأطفال للمدارس الدولية</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">رابط المنصة</a>
+      <a href="#tests-section">الاختبارات</a>
+      <a href="mailto:eleve8learn2lead@gmail.com">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>اختبارات Elev8 التفاعلية</h1>
+      <p>تقييم مستوى اللغة الإنجليزية وجاهزية الأطفال للمدارس الدولية وأقسام الإنجليزية (إنجليزية • علوم • رياضيات)</p>
+    </section>
+
+    <section id="tests-section" class="grid">
+      <article class="test-card">
+        <div>
+          <span class="badge">Kids • International (English + Science + Math)</span>
+          <h3>اختبار جاهزية الأطفال للمدارس الدولية</h3>
+          <p>تقييم تأسيسي شامل للطفل في اللغة الإنجليزية والعلوم والرياضيات قبل الالتحاق بالمدارس الدولية أو أقسام الإنجليزية.</p>
+        </div>
+        <div>
+          <div class="meta">
+            <span>⏱ 15 دقيقة</span>
+            <span>📝 6 أسئلة (قابلة للزيادة)</span>
+          </div>
+          <br />
+          <button class="btn btn-primary" style="width:100%" onclick="startExam('kids')">ابدأ الاختبار ←</button>
+        </div>
+      </article>
+
+      <article class="test-card">
+        <div>
+          <span class="badge">English Placement • CEFR</span>
+          <h3>اختبار تحديد مستوى اللغة الإنجليزية</h3>
+          <p>اختبار سريع لتحديد مستوى الإنجليزية العام وتوجيه المتعلم للمسار التدريبي المناسب على منصة Elev8.</p>
+        </div>
+        <div>
+          <div class="meta">
+            <span>⏱ 20 دقيقة</span>
+            <span>📝 4 أسئلة (قابلة للزيادة)</span>
+          </div>
+          <br />
+          <button class="btn" style="width:100%" onclick="startExam('english')">ابدأ الاختبار ←</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="exam-container" class="exam-box">
+      <div class="exam-top">
+        <span id="exam-title">الاختبار</span>
+        <span>⏳ الوقت المتبقي: <span id="timer">15:00</span></span>
+      </div>
+
+      <div class="name-row">
+        <label for="student-name"><strong>اسم الطالب أو المتدرب (للشهادة):</strong></label>
+        <input type="text" id="student-name" placeholder="مثال: سارة أحمد" />
+      </div>
+
+      <div id="questions-list"></div>
+
+      <button id="submit-btn" class="btn btn-primary" onclick="finishExam()">تسليم الاختبار وعرض النتيجة</button>
+      <button class="btn" onclick="cancelExam()">إلغاء والعودة</button>
+    </section>
+
+    <section id="result-container" class="result-box">
+      <h2 style="margin-top:0; color:var(--success);">نتيجة الاختبار — Elev8 (Learn 2 Lead)</h2>
+      <p id="cert-line"></p>
+      <div id="breakdown" class="breakdown"></div>
+      <p id="recommendation"></p>
+      <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ النتيجة (PDF)</button>
+      <button class="btn" onclick="cancelExam()">اختبار جديد</button>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>Elev8 — Learn 2 Lead</strong></div>
+    <div>رابط المنصة: <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">https://elev8t.netlify.app</a></div>
+    <div>البريد الإلكتروني: <a href="mailto:eleve8learn2lead@gmail.com">eleve8learn2lead@gmail.com</a></div>
+  </footer>
+
+  <script>
+    const EXAMS = {
+      kids: {
+        title: "اختبار جاهزية الأطفال للمدارس الدولية وأقسام الإنجليزية (إنجليزية • علوم • رياضيات)",
+        minutes: 15,
+        questions: [
+          {
+            skill: "English",
+            q: "1. Choose the word that starts with the /b/ sound:",
+            options: ["Apple", "Ball", "Sun", "Cat"],
+            answer: 1
+          },
+          {
+            skill: "English",
+            q: "2. Complete the sentence: 'I ___ a student.'",
+            options: ["am", "is", "are", "be"],
+            answer: 0
+          },
+          {
+            skill: "Science",
+            q: "3. أي مما يلي يُعد من الكائنات الحية التي تحتاج إلى ماء وغذاء لتنمو؟",
+            options: ["حجر صغير", "نبتة خضراء", "قلم رصاص", "كرة بلاستيكية"],
+            answer: 1
+          },
+          {
+            skill: "Science",
+            q: "4. نستخدم حاسة البصر (Sight) لتمييز:",
+            options: ["الألوان والأشكال", "درجة حرارة الماء", "رائحة الزهور", "صوت الجرس"],
+            answer: 0
+          },
+          {
+            skill: "Math",
+            q: "5. ما الرقم الذي يأتي مباشرة بعد العدد 14؟",
+            options: ["12", "13", "15", "16"],
+            answer: 2
+          },
+          {
+            skill: "Math",
+            q: "6. كم عدد أضلاع الشكل المثلث (Triangle)؟",
+            options: ["2", "3", "4", "5"],
+            answer: 1
+          }
+        ]
+      },
+      english: {
+        title: "اختبار تحديد مستوى اللغة الإنجليزية — Elev8",
+        minutes: 20,
+        questions: [
+          {
+            skill: "English",
+            q: "1. She ___ to school every morning.",
+            options: ["go", "goes", "going", "gone"],
+            answer: 1
+          },
+          {
+            skill: "English",
+            q: "2. 'Sustainable' in academic reading means:",
+            options: ["Able to continue over time", "Very expensive", "Temporary only", "Difficult to find"],
+            answer: 0
+          },
+          {
+            skill: "English",
+            q: "3. By the time we arrived, the meeting ___.",
+            options: ["starts", "has started", "had started", "starting"],
+            answer: 2
+          },
+          {
+            skill: "English",
+            q: "4. Choose the closest meaning to 'achieve':",
+            options: ["Ignore", "Accomplish", "Delay", "Borrow"],
+            answer: 1
+          }
+        ]
+      }
+    };
+
+    let currentExam = null;
+    let timerInterval = null;
+    let remainingSeconds = 0;
+
+    function startExam(type) {
+      currentExam = EXAMS[type];
+      document.getElementById("exam-title").textContent = currentExam.title;
+      document.getElementById("result-container").style.display = "none";
+      document.getElementById("exam-container").style.display = "block";
+
+      const list = document.getElementById("questions-list");
+      list.innerHTML = "";
+
+      currentExam.questions.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        let optsHtml = "";
+        item.options.forEach((opt, oIdx) => {
+          optsHtml += `
+            <label class="option">
+              <input type="radio" name="q${idx}" value="${oIdx}" /> ${opt}
+            </label>
+          `;
+        });
+        div.innerHTML = `
+          <div class="q-tag">${item.skill}</div>
+          <div class="q-text">${item.q}</div>
+          ${optsHtml}
+        `;
+        list.appendChild(div);
+      });
+
+      remainingSeconds = currentExam.minutes * 60;
+      updateTimerDisplay();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+
+      document.getElementById("exam-container").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const secs = String(remainingSeconds % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `${mins}:${secs}`;
+    }
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      if (!currentExam) return;
+
+      const name = document.getElementById("student-name").value.trim() || "طالب / متدرب Elev8";
+      const skillStats = {};
+      let totalCorrect = 0;
+
+      currentExam.questions.forEach((item, idx) => {
+        if (!skillStats[item.skill]) {
+          skillStats[item.skill] = { correct: 0, total: 0 };
+        }
+        skillStats[item.skill].total++;
+
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (selected && Number(selected.value) === item.answer) {
+          skillStats[item.skill].correct++;
+          totalCorrect++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / currentExam.questions.length) * 100);
+      document.getElementById("cert-line").innerHTML =
+        `<strong>الاسم:</strong> ${name} | <strong>الدرجة الإجمالية:</strong> ${totalCorrect} من ${currentExam.questions.length} (${pct}%) | <strong>المنصة:</strong> Elev8 (eleve8learn2lead@gmail.com)`;
+
+      const breakdownEl = document.getElementById("breakdown");
+      breakdownEl.innerHTML = "";
+      Object.entries(skillStats).forEach(([skill, st]) => {
+        const sPct = Math.round((st.correct / st.total) * 100);
+        breakdownEl.innerHTML += `
+          <div class="stat">
+            <div><strong>${skill}</strong></div>
+            <div>${st.correct} / ${st.total} (${sPct}%)</div>
+          </div>
+        `;
+      });
+
+      let rec = "توصية التأسيس: يُنصح بالالتحاق بمسار التأسيس التدريجي المكثف لبناء الأساس بثقة قبل اختبارات القبول.";
+      if (pct >= 80) {
+        rec = "توصية التأسيس: جاهزية جيدة جدًا، ويُنصح بالتركيز على الإثراء اللغوي والمصطلحات الأكاديمية للمدارس الدولية.";
+      } else if (pct >= 50) {
+        rec = "توصية التأسيس: جاهزية متوسطة، ويُنصح ببرنامج تأسيسي موجّه لتقوية المحاور الأقل درجة.";
+      }
+
+      document.getElementById("recommendation").textContent = rec;
+      document.getElementById("exam-container").style.display = "none";
+      document.getElementById("result-container").style.display = "block";
+      document.getElementById("result-container").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelExam() {
+      clearInterval(timerInterval);
+      document.getElementById("exam-container").style.display = "none";
+      document.getElementById("result-container").style.display = "none";
+    }
+  </script>
+</body>
+</html>
