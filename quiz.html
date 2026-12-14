@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elev8 | اختبارات تحديد المستوى وجاهزية الأطفال</title>
+  <title>Elev8 — Learn 2 Lead | مركز الاختبارات والاستبيانات التفاعلية</title>
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --accent: #0f172a;
-      --bg: #f1f5f9;
+      --charcoal: #263238;
+      --slate: #455a64;
+      --terracotta: #d84315;
+      --terracotta-dark: #bf360c;
+      --teal: #2a7b88;
+      --teal-soft: #e6f4f6;
+      --bg: #f4f6f8;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --success: #15803d;
+      --border: #dfe5ea;
+      --muted: #546e7a;
     }
 
     * { box-sizing: border-box; }
@@ -23,14 +24,14 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--charcoal);
+      line-height: 1.65;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 18px 20px;
+      background: var(--card);
+      border-bottom: 3px solid var(--terracotta);
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -41,498 +42,754 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-    }
-
-    .logo-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: #fff;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 20px;
-      display: grid;
-      place-items: center;
-    }
-
-    .brand-title { font-size: 18px; font-weight: 800; }
-    .brand-sub { font-size: 13px; opacity: 0.92; }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .nav-links a {
-      color: #fff;
+    .brand-word {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--charcoal);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-eight {
+      color: var(--terracotta);
+      position: relative;
+      display: inline-block;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 1.5px;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-link {
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--charcoal);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 14px;
+    }
+
+    .chip-link.primary-link {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
     }
 
     .container {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px;
+      max-width: 980px;
+      margin: 22px auto;
+      padding: 0 14px;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      border-radius: 16px;
-      padding: 28px 20px;
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 { margin: 0 0 8px; font-size: 24px; }
-    .hero p { margin: 0; opacity: 0.95; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
-    .test-card {
+    .hero-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
+      border-right: 5px solid var(--teal);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--charcoal);
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
     }
 
-    .badge {
+    .module-card.kids-card { border-top-color: var(--terracotta); }
+    .module-card.survey-card { border-top-color: var(--charcoal); }
+
+    .tag {
       display: inline-block;
-      background: #eff6ff;
-      color: var(--primary);
+      background: var(--teal-soft);
+      color: var(--teal);
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
-    .test-card h3 { margin: 0 0 8px; font-size: 18px; }
-    .test-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .kids-card .tag {
+      background: #fbe9e7;
+      color: var(--terracotta);
+    }
 
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+    .survey-card .tag {
+      background: #eceff1;
+      color: var(--charcoal);
+    }
+
+    .module-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--charcoal);
+    }
+
+    .module-card p {
+      margin: 0;
+      font-size: 13.5px;
       color: var(--muted);
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
     }
 
     .btn {
-      background: var(--accent);
-      color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      width: 100%;
     }
 
-    .btn:hover { opacity: 0.92; }
-    .btn-primary { background: var(--primary); }
+    .btn-terracotta { background: var(--terracotta); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-dark { background: var(--charcoal); color: #fff; }
+    .btn-ghost { background: #eef2f6; color: var(--charcoal); width: auto; }
 
-    .exam-box {
+    .panel {
       display: none;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 20px 16px;
       margin-top: 20px;
     }
 
-    .exam-top {
+    .panel-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: #fef9c3;
-      border: 1px solid #fde047;
-      padding: 12px 16px;
+      gap: 10px;
+      background: var(--teal-soft);
+      border: 1px solid #b2ebf2;
+      padding: 12px 14px;
       border-radius: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-weight: 700;
     }
 
-    .name-row { margin-bottom: 18px; }
-
-    .name-row input {
-      width: 100%;
-      max-width: 420px;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 15px;
-      margin-top: 6px;
+    .skill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
-    .question {
+    .skill-tab {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      background: #f8fafc;
-    }
-
-    .q-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .q-text {
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .option {
-      display: block;
-      padding: 8px 10px;
-      margin: 6px 0;
-      background: #fff;
-      border: 1px solid var(--border);
+      color: var(--charcoal);
+      padding: 7px 12px;
       border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .result-box {
+    .skill-tab.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .q-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fafbfc;
+    }
+
+    .q-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .q-prompt {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--charcoal);
+    }
+
+    .visual-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .opt-label {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .text-ans, .select-ans {
+      width: 100%;
+      max-width: 440px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .result-panel {
       display: none;
-      background: #f0fdf4;
-      border: 1px solid #86efac;
+      background: #fff;
+      border: 2px solid var(--teal);
       border-radius: 14px;
       padding: 20px;
       margin-top: 20px;
     }
 
-    .breakdown {
+    .score-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
       margin: 14px 0;
     }
 
-    .stat {
-      background: #fff;
-      border: 1px solid #bbf7d0;
+    .score-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
       text-align: center;
     }
 
     footer {
-      background: var(--accent);
-      color: #e2e8f0;
-      padding: 24px 16px;
-      margin-top: 40px;
+      background: var(--charcoal);
+      color: #eceff1;
+      padding: 22px 14px;
+      margin-top: 36px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
-    footer a { color: #93c5fd; }
-
-    @media print {
-      header, .nav-links, #tests-section, .exam-top, .name-row, .question, #submit-btn, footer {
-        display: none !important;
-      }
-      .result-box {
-        display: block !important;
-        border: 2px solid #1d4ed8;
-        background: #fff;
-      }
-    }
+    footer a { color: #80deea; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="brand">
-      <div class="logo-box">E8</div>
       <div>
-        <div class="brand-title">Elev8 — Learn 2 Lead</div>
-        <div class="brand-sub">اختبارات تحديد المستوى وجاهزية الأطفال للمدارس الدولية</div>
+        <span class="brand-word">Elev<span class="brand-eight">8</span></span>
+        <span class="brand-tagline">LEARN 2 LEAD</span>
       </div>
     </div>
-    <nav class="nav-links">
-      <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">رابط المنصة</a>
-      <a href="#tests-section">الاختبارات</a>
-      <a href="mailto:eleve8learn2lead@gmail.com">تواصل معنا</a>
+    <nav class="nav-actions">
+      <a class="chip-link primary-link" href="https://elev8t.netlify.app" target="_blank" rel="noopener">منصة Elev8</a>
+      <a class="chip-link" href="#modules-grid">الاختبارات والاستبيان</a>
+      <a class="chip-link" href="mailto:eleve8learn2lead@gmail.com">eleve8learn2lead@gmail.com</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>اختبارات Elev8 التفاعلية</h1>
-      <p>تقييم مستوى اللغة الإنجليزية وجاهزية الأطفال للمدارس الدولية وأقسام الإنجليزية (إنجليزية • علوم • رياضيات)</p>
+    <section class="hero-card">
+      <h1>اختبارات تحديد المستوى وجاهزية الأطفال واستبيان التخصصات</h1>
+      <p>منصة Elev8 (Learn 2 Lead) — اختبارات تفاعلية مصممة للطلاب والأطفال المؤهلين للمدارس الدولية وأقسام الإنجليزية.</p>
     </section>
 
-    <section id="tests-section" class="grid">
-      <article class="test-card">
+    <section id="modules-grid" class="cards-grid">
+      <article class="module-card kids-card">
         <div>
-          <span class="badge">Kids • International (English + Science + Math)</span>
-          <h3>اختبار جاهزية الأطفال للمدارس الدولية</h3>
-          <p>تقييم تأسيسي شامل للطفل في اللغة الإنجليزية والعلوم والرياضيات قبل الالتحاق بالمدارس الدولية أو أقسام الإنجليزية.</p>
+          <span class="tag">الأطفال • مدارس دولية وأقسام إنجليزية</span>
+          <h2>اختبار جاهزية الأطفال المصوّر</h2>
+          <p>20 سؤالًا بصريًا بالصور والرسوم في الإنجليزية والعلوم والرياضيات لتهيئة الطفل للمدارس الدولية وأقسام الإنجليزية.</p>
         </div>
-        <div>
-          <div class="meta">
-            <span>⏱ 15 دقيقة</span>
-            <span>📝 6 أسئلة (قابلة للزيادة)</span>
-          </div>
-          <br />
-          <button class="btn btn-primary" style="width:100%" onclick="startExam('kids')">ابدأ الاختبار ←</button>
-        </div>
+        <button class="btn btn-terracotta" onclick="openModule('kids')">ابدأ اختبار الأطفال (20 سؤالًا)</button>
       </article>
 
-      <article class="test-card">
+      <article class="module-card">
         <div>
-          <span class="badge">English Placement • CEFR</span>
-          <h3>اختبار تحديد مستوى اللغة الإنجليزية</h3>
-          <p>اختبار سريع لتحديد مستوى الإنجليزية العام وتوجيه المتعلم للمسار التدريبي المناسب على منصة Elev8.</p>
+          <span class="tag">تحديد المستوى • 4 مهارات × 20 فقرة</span>
+          <h2>اختبار تحديد مستوى اللغة الإنجليزية</h2>
+          <p>80 فقرة موزعة على 4 مهارات (20 لكل مهارة) بأنواع أسئلة متنوعة لتحديد المستوى المنطقي بدقة.</p>
         </div>
+        <button class="btn btn-teal" onclick="openModule('english')">ابدأ تحديد المستوى (80 فقرة)</button>
+      </article>
+
+      <article class="module-card survey-card">
         <div>
-          <div class="meta">
-            <span>⏱ 20 دقيقة</span>
-            <span>📝 4 أسئلة (قابلة للزيادة)</span>
-          </div>
-          <br />
-          <button class="btn" style="width:100%" onclick="startExam('english')">ابدأ الاختبار ←</button>
+          <span class="tag">استبيان الخلفية الأكاديمية والتخصصية</span>
+          <h2>استبيان خلفية التخصصات الأخرى</h2>
+          <p>استبيان تفاعلي لمعرفة خلفية الطالب وهدفه في التخصصات العلمية والطبية والتقنية والمهنية والاختبارات.</p>
         </div>
+        <button class="btn btn-dark" onclick="openModule('survey')">ابدأ استبيان التخصصات</button>
       </article>
     </section>
-
-    <section id="exam-container" class="exam-box">
-      <div class="exam-top">
-        <span id="exam-title">الاختبار</span>
-        <span>⏳ الوقت المتبقي: <span id="timer">15:00</span></span>
+    <section id="quiz-workspace" class="panel">
+      <div class="panel-bar">
+        <span id="workspace-title">الاختبار</span>
+        <span>⏳ الوقت المتبقي: <span id="countdown">25:00</span></span>
       </div>
 
-      <div class="name-row">
-        <label for="student-name"><strong>اسم الطالب أو المتدرب (للشهادة):</strong></label>
-        <input type="text" id="student-name" placeholder="مثال: سارة أحمد" />
+      <div style="margin-bottom:14px;">
+        <label for="participant-name"><strong>الاسم الكامل (للشهادة والتقرير):</strong></label>
+        <input type="text" id="participant-name" class="text-ans" placeholder="اكتب الاسم الكامل هنا..." />
       </div>
 
-      <div id="questions-list"></div>
+      <div id="skill-tabs-bar" class="skill-tabs" style="display:none;">
+        <button type="button" class="skill-tab active" onclick="switchSkill('reading')">Reading (20)</button>
+        <button type="button" class="skill-tab" onclick="switchSkill('grammar')">Grammar & Writing (20)</button>
+        <button type="button" class="skill-tab" onclick="switchSkill('vocabulary')">Vocabulary (20)</button>
+        <button type="button" class="skill-tab" onclick="switchSkill('listening')">Listening TTS (20)</button>
+      </div>
 
-      <button id="submit-btn" class="btn btn-primary" onclick="finishExam()">تسليم الاختبار وعرض النتيجة</button>
-      <button class="btn" onclick="cancelExam()">إلغاء والعودة</button>
+      <div id="questions-holder"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+        <button type="button" id="submit-module-btn" class="btn btn-terracotta" style="width:auto;" onclick="submitActiveModule()">إرسال وحساب النتيجة</button>
+        <button type="button" class="btn btn-ghost" onclick="backToHome()">العودة للرئيسية</button>
+      </div>
     </section>
 
-    <section id="result-container" class="result-box">
-      <h2 style="margin-top:0; color:var(--success);">نتيجة الاختبار — Elev8 (Learn 2 Lead)</h2>
-      <p id="cert-line"></p>
-      <div id="breakdown" class="breakdown"></div>
-      <p id="recommendation"></p>
-      <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ النتيجة (PDF)</button>
-      <button class="btn" onclick="cancelExam()">اختبار جديد</button>
+    <section id="result-panel" class="result-panel">
+      <h2 style="margin-top:0; color:var(--teal);">تقرير النتيجة والتوصية الأكاديمية — Elev8</h2>
+      <p id="summary-line"></p>
+      <div id="scores-breakdown" class="score-grid"></div>
+      <p id="track-recommendation" style="font-weight:700;"></p>
+      <p style="font-size:13px; color:var(--muted);">
+        للتواصل وحجز الجلسة التشخيصية عبر منصة Elev8:
+        <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">elev8t.netlify.app</a> |
+        <a href="mailto:eleve8learn2lead@gmail.com">eleve8learn2lead@gmail.com</a>
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-teal" style="width:auto;" onclick="window.print()">طباعة / حفظ PDF</button>
+        <button type="button" class="btn btn-ghost" onclick="backToHome()">اختبار أو استبيان جديد</button>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div><strong>Elev8 — Learn 2 Lead</strong></div>
-    <div>رابط المنصة: <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">https://elev8t.netlify.app</a></div>
+    <div><strong>Elev8 — LEARN 2 LEAD</strong></div>
+    <div>الموقع الرسمي: <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">https://elev8t.netlify.app</a></div>
     <div>البريد الإلكتروني: <a href="mailto:eleve8learn2lead@gmail.com">eleve8learn2lead@gmail.com</a></div>
   </footer>
-
   <script>
-    const EXAMS = {
-      kids: {
-        title: "اختبار جاهزية الأطفال للمدارس الدولية وأقسام الإنجليزية (إنجليزية • علوم • رياضيات)",
-        minutes: 15,
-        questions: [
-          {
-            skill: "English",
-            q: "1. Choose the word that starts with the /b/ sound:",
-            options: ["Apple", "Ball", "Sun", "Cat"],
-            answer: 1
-          },
-          {
-            skill: "English",
-            q: "2. Complete the sentence: 'I ___ a student.'",
-            options: ["am", "is", "are", "be"],
-            answer: 0
-          },
-          {
-            skill: "Science",
-            q: "3. أي مما يلي يُعد من الكائنات الحية التي تحتاج إلى ماء وغذاء لتنمو؟",
-            options: ["حجر صغير", "نبتة خضراء", "قلم رصاص", "كرة بلاستيكية"],
-            answer: 1
-          },
-          {
-            skill: "Science",
-            q: "4. نستخدم حاسة البصر (Sight) لتمييز:",
-            options: ["الألوان والأشكال", "درجة حرارة الماء", "رائحة الزهور", "صوت الجرس"],
-            answer: 0
-          },
-          {
-            skill: "Math",
-            q: "5. ما الرقم الذي يأتي مباشرة بعد العدد 14؟",
-            options: ["12", "13", "15", "16"],
-            answer: 2
-          },
-          {
-            skill: "Math",
-            q: "6. كم عدد أضلاع الشكل المثلث (Triangle)؟",
-            options: ["2", "3", "4", "5"],
-            answer: 1
-          }
-        ]
-      },
-      english: {
-        title: "اختبار تحديد مستوى اللغة الإنجليزية — Elev8",
-        minutes: 20,
-        questions: [
-          {
-            skill: "English",
-            q: "1. She ___ to school every morning.",
-            options: ["go", "goes", "going", "gone"],
-            answer: 1
-          },
-          {
-            skill: "English",
-            q: "2. 'Sustainable' in academic reading means:",
-            options: ["Able to continue over time", "Very expensive", "Temporary only", "Difficult to find"],
-            answer: 0
-          },
-          {
-            skill: "English",
-            q: "3. By the time we arrived, the meeting ___.",
-            options: ["starts", "has started", "had started", "starting"],
-            answer: 2
-          },
-          {
-            skill: "English",
-            q: "4. Choose the closest meaning to 'achieve':",
-            options: ["Ignore", "Accomplish", "Delay", "Borrow"],
-            answer: 1
-          }
-        ]
-      }
+    function svgIcon(type) {
+      const icons = {
+        apple: `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="36" r="18" fill="#d84315"/><path d="M32 18c2-6 8-8 11-6-1 5-5 8-11 6z" fill="#2e7d32"/><rect x="30" y="12" width="4" height="8" rx="2" fill="#5d4037"/></svg>`,
+        sun: `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="#fbc02d"/><g stroke="#f57f17" stroke-width="3"><line x1="32" y1="4" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="60"/><line x1="4" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="60" y2="32"/></g></svg>`,
+        plant: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M20 42h24l-3 14H23l-3-14z" fill="#d84315"/><path d="M32 42V20" stroke="#2e7d32" stroke-width="4"/><ellipse cx="24" cy="26" rx="8" ry="5" fill="#43a047"/><ellipse cx="40" cy="22" rx="8" ry="5" fill="#43a047"/></svg>`,
+        rock: `<svg width="64" height="64" viewBox="0 0 64 64"><polygon points="14,48 22,24 44,20 52,46" fill="#78909c"/></svg>`,
+        triangle: `<svg width="64" height="64" viewBox="0 0 64 64"><polygon points="32,12 10,50 54,50" fill="none" stroke="#2a7b88" stroke-width="4"/></svg>`,
+        circle: `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#d84315" stroke-width="4"/></svg>`,
+        square: `<svg width="64" height="64" viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" fill="none" stroke="#263238" stroke-width="4"/></svg>`,
+        stars3: `<svg width="96" height="40" viewBox="0 0 96 40"><circle cx="20" cy="20" r="10" fill="#fbc02d"/><circle cx="48" cy="20" r="10" fill="#fbc02d"/><circle cx="76" cy="20" r="10" fill="#fbc02d"/></svg>`,
+        stars4: `<svg width="120" height="40" viewBox="0 0 120 40"><circle cx="18" cy="20" r="9" fill="#2a7b88"/><circle cx="42" cy="20" r="9" fill="#2a7b88"/><circle cx="66" cy="20" r="9" fill="#2a7b88"/><circle cx="90" cy="20" r="9" fill="#2a7b88"/></svg>`,
+        droplet: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 10C32 10 14 30 14 42a18 18 0 0 0 36 0C50 30 32 10 32 10z" fill="#2a7b88"/></svg>`,
+        eye: `<svg width="72" height="50" viewBox="0 0 72 50"><ellipse cx="36" cy="25" rx="28" ry="15" fill="#fff" stroke="#263238" stroke-width="3"/><circle cx="36" cy="25" r="7" fill="#2a7b88"/></svg>`,
+        ear: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M38 14c-11 0-18 8-18 18 0 6 3 11 5 15 2 4 1 9 7 9 5 0 8-4 8-9 0-4-3-7-3-11 0-4 3-7 3-11 0-5-4-9-10-9z" fill="none" stroke="#d84315" stroke-width="3.5"/></svg>`
+      };
+      return icons[type] || icons.star3 || icons.stars3;
+    }
+
+    const KIDS_QUESTIONS = [
+      { subj: "English", q: "1. انظر إلى الصورة: ما الكلمة الإنجليزية المناسبة؟", svg: "apple", options: ["Apple", "Book", "Chair", "Bus"], ans: 0 },
+      { subj: "English", q: "2. انظر إلى الصورة: ما الكلمة الإنجليزية المناسبة؟", svg: "sun", options: ["Moon", "Sun", "Star", "Tree"], ans: 1 },
+      { subj: "English", q: "3. انظر إلى الشكل: ما اسمه بالإنجليزية؟", svg: "circle", options: ["Triangle", "Square", "Circle", "Line"], ans: 2 },
+      { subj: "English", q: "4. انظر إلى الشكل: ما اسمه بالإنجليزية؟", svg: "triangle", options: ["Circle", "Triangle", "Star", "Box"], ans: 1 },
+      { subj: "English", q: "5. اختر الحرف الأول لصوت (B) في كلمة Ball:", svg: "stars3", options: ["B", "D", "P", "S"], ans: 0 },
+      { subj: "English", q: "6. اختر الكلمة الصحيحة للتحية عند الصباح:", svg: "sun", options: ["Good night", "Good morning", "Goodbye", "Sorry"], ans: 1 },
+      { subj: "English", q: "7. أكمل الجملة: 'I ___ five years old.'", svg: "stars4", options: ["am", "is", "are", "has"], ans: 0 },
+
+      { subj: "Science", q: "8. انظر إلى الصورة: أيها كائن حي ينمو ويحتاج ماءً وضوءًا؟", svg: "plant", options: ["نبتة خضراء", "حجر صلب", "قطعة معدن", "مكعب خشبي"], ans: 0 },
+      { subj: "Science", q: "9. انظر إلى الصورة: ما الذي يمثل جسمًا غير حي؟", svg: "rock", options: ["نبتة خضراء", "حجر صلب", "عصفور", "سمكة"], ans: 1 },
+      { subj: "Science", q: "10. انظر إلى الصورة: أي حاسة تمثلها هذه الصورة؟", svg: "eye", options: ["البصر (Sight)", "السمع (Hearing)", "الذوق (Taste)", "اللمس (Touch)"], ans: 0 },
+      { subj: "Science", q: "11. انظر إلى الصورة: أي حاسة تمثلها هذه الصورة؟", svg: "ear", options: ["الشم (Smell)", "السمع (Hearing)", "البصر (Sight)", "التذوق (Taste)"], ans: 1 },
+      { subj: "Science", q: "12. انظر إلى الصورة: ما العنصر الضروري للحياة والري؟", svg: "droplet", options: ["الماء (Water)", "الرمل", "الحديد", "البلاستيك"], ans: 0 },
+      { subj: "Science", q: "13. مصدر الضوء والحرارة الأساسي في النهار هو:", svg: "sun", options: ["الشمس (Sun)", "الوسادة", "الممحاة", "المسطرة"], ans: 0 },
+
+      { subj: "Math", q: "14. عدّ الدوائر في الصورة: كم عددها؟", svg: "stars3", options: ["2", "3", "4", "5"], ans: 1 },
+      { subj: "Math", q: "15. عدّ الأشكال في الصورة: كم عددها؟", svg: "stars4", options: ["3", "4", "5", "6"], ans: 1 },
+      { subj: "Math", q: "16. انظر إلى الشكل: كم عدد أضلاع المثلث؟", svg: "triangle", options: ["2", "3", "4", "6"], ans: 1 },
+      { subj: "Math", q: "17. انظر إلى الشكل: كم عدد أضلاع المربع؟", svg: "square", options: ["2", "3", "4", "5"], ans: 2 },
+      { subj: "Math", q: "18. ما العدد الذي يأتي مباشرة بعد 9؟", svg: "stars4", options: ["8", "10", "11", "7"], ans: 1 },
+      { subj: "Math", q: "19. إذا كان لديك تفاحتان وأضفت تفاحة واحدة، فالمجموع:", svg: "apple", options: ["2", "3", "4", "5"], ans: 1 },
+      { subj: "Math", q: "20. أي عدد أكبر من 12؟", svg: "stars4", options: ["9", "10", "15", "8"], ans: 2 }
+    ];
+
+    const SURVEY_QUESTIONS = [
+      { id: "s1", label: "1. التخصص أو المجال الدراسي / المهني المستهدف:", type: "select", opts: ["التخصصات الطبية والصحية", "الهندسة وتقنية المعلومات والبرمجة", "إدارة الأعمال والمحاسبة والعلوم المالية", "العلوم والتربية واللغات والترجمة", "الاستعداد لاختبارات الكفاءة (IELTS / TOEFL / STEP)"] },
+      { id: "s2", label: "2. المستوى الدراسي أو المرحلة الحالية:", type: "select", opts: ["طالب مدرسة (إعدادي / ثانوي)", "طالب جامعي", "خريج جامعي / باحث عن تطوير مهني", "موظف يحتاج مهارات تخصصية"] },
+      { id: "s3", label: "3. مدى تعاملك السابق مع المصطلحات الإنجليزية في تخصصك:", type: "select", opts: ["مبتدئ جدًا وأحتاج تأسيسًا من الصفر", "أعرف بعض الكلمات الأساسية فقط", "أفهم القراءة البسيطة وأواجه صعوبة في المحادثة/الكتابة", "مستواي جيد وأريد إتقان المصطلحات الأكاديمية والمهنية"] },
+      { id: "s4", label: "4. أكثر مهارة أو جانب تحتاج تطويره حاليًا في تخصصك:", type: "select", opts: ["المصطلحات والمفردات التخصصية", "المحادثة والتواصل الأكاديمي/العملي", "القراءة والفهم السريع للنصوص المتخصصة", "الكتابة التقنية / إعداد العروض والملخصات", "الاستعداد للامتحانات والمقابلات"] },
+      { id: "s5", label: "5. الهدف الزمني الرئيسي خلال الأشهر القادمة:", type: "text", placeholder: "مثال: اجتياز اختبار STEP أو تحسين الإنجليزية الطبية خلال 3 أشهر..." },
+      { id: "s6", label: "6. ملاحظات إضافية أو تحديات تود مشاركتها مع فريق Elev8:", type: "text", placeholder: "اكتب أي تفاصيل تساعدنا في ترشيح الخطة الأنسب لك..." }
+    ];
+    const ENGLISH_SKILLS = {
+      reading: [
+        { type: "mcq", q: "R1. Read: 'Ahmed wakes up early to prepare for his morning classes.' Why does Ahmed wake up early?", opts: ["To prepare for classes", "To sleep late", "To travel abroad", "To close the shop"], ans: 0 },
+        { type: "tf", q: "R2. True or False: Reading carefully helps learners find main ideas faster.", opts: ["True", "False"], ans: 0 },
+        { type: "fill", q: "R3. Read: 'Water boils at 100°C at sea level.' Complete the boiling temperature (digits):", ans: ["100"] },
+        { type: "mcq", q: "R4. Read: 'Although the rain was heavy, the match continued.' What happened?", opts: ["The match continued", "The match stopped", "No rain fell", "Players left early"], ans: 0 },
+        { type: "mcq", q: "R5. A 'summary' of a passage mainly gives:", opts: ["Key points in brief", "Every minor detail", "Unrelated opinions", "A dictionary list"], ans: 0 },
+        { type: "tf", q: "R6. True or False: Context clues can help guess unfamiliar words.", opts: ["True", "False"], ans: 0 },
+        { type: "fill", q: "R7. Read: 'Sara has two brothers and one sister.' How many siblings does Sara have in total? (digit):", ans: ["3"] },
+        { type: "mcq", q: "R8. Read: 'Renewable energy reduces pollution.' The text is mostly about:", opts: ["Environmental benefits", "Sports rules", "Cooking recipes", "Ancient coins"], ans: 0 },
+        { type: "mcq", q: "R9. 'Consequently' in a reading text signals a:", opts: ["Result or effect", "Contrast", "Time shift", "Question"], ans: 0 },
+        { type: "tf", q: "R10. True or False: Skimming means reading for the general gist.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "R11. Read: 'The library closes at 8 PM on weekdays.' When does it close?", opts: ["8 PM", "8 AM", "Midnight", "Noon"], ans: 0 },
+        { type: "fill", q: "R12. Read: 'He bought three notebooks and two pens.' Total items bought (digit):", ans: ["5"] },
+        { type: "mcq", q: "R13. 'In contrast' indicates:", opts: ["A difference", "An example", "A repetition", "A conclusion"], ans: 0 },
+        { type: "tf", q: "R14. True or False: Scanning is used to locate specific facts or numbers.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "R15. Read: 'Practice daily to build fluency.' The writer's advice is to:", opts: ["Practice every day", "Study once a year", "Skip exercises", "Avoid reading"], ans: 0 },
+        { type: "mcq", q: "R16. An 'author's purpose' to persuade aims to:", opts: ["Convince the reader", "List phone numbers", "Describe a map", "Count pages"], ans: 0 },
+        { type: "fill", q: "R17. Read: 'The course lasts six weeks.' Number of weeks (digit or word):", ans: ["6", "six"] },
+        { type: "tf", q: "R18. True or False: A topic sentence usually states the main idea of a paragraph.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "R19. Read: 'Digital tools support modern classrooms.' 'Support' here means:", opts: ["Assist or help", "Prevent", "Replace books only", "Destroy"], ans: 0 },
+        { type: "mcq", q: "R20. Inference in reading means reaching a conclusion based on:", opts: ["Clues and evidence", "Random guessing", "Ignoring the text", "Title color"], ans: 0 }
+      ],
+      grammar: [
+        { type: "mcq", q: "G1. She ___ English every day.", opts: ["studies", "study", "studying", "studied"], ans: 0 },
+        { type: "fill", q: "G2. Complete with 'am', 'is', or 'are': They ___ ready for the test.", ans: ["are"] },
+        { type: "tf", q: "G3. True or False: 'Childrens' is the standard plural of 'child'.", opts: ["False"], ans: 0 },
+        { type: "mcq", q: "G4. Yesterday, we ___ a great workshop.", opts: ["attended", "attend", "attending", "attends"], ans: 0 },
+        { type: "mcq", q: "G5. Choose the grammatically correct sentence:", opts: ["He doesn't know the answer.", "He don't know the answer.", "He not know the answer.", "He isn't know the answer."], ans: 0 },
+        { type: "fill", q: "G6. Complete the comparative: English is ___ (easy) than I thought.", ans: ["easier"] },
+        { type: "tf", q: "G7. True or False: Capitalizing proper nouns like 'London' is standard in English writing.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "G8. I have lived here ___ 2022.", opts: ["since", "for", "ago", "during"], ans: 0 },
+        { type: "mcq", q: "G9. If it rains tomorrow, we ___ at home.", opts: ["will stay", "stayed", "staying", "have stayed"], ans: 0 },
+        { type: "fill", q: "G10. Complete with 'a' or 'an': She needs ___ umbrella.", ans: ["an"] },
+        { type: "tf", q: "G11. True or False: A comma splice joins two independent clauses with only a comma.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "G12. The report ___ by the team yesterday.", opts: ["was submitted", "submitted", "submitting", "is submit"], ans: 0 },
+        { type: "mcq", q: "G13. Neither the teacher nor the students ___ late.", opts: ["were", "was", "is", "be"], ans: 0 },
+        { type: "fill", q: "G14. Past participle of 'write' (one word):", ans: ["written"] },
+        { type: "tf", q: "G15. True or False: 'Their' shows possession, while 'there' often indicates place.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "G16. She prefers reading ___ watching TV.", opts: ["to", "than", "from", "over than"], ans: 0 },
+        { type: "mcq", q: "G17. By next month, he ___ his course.", opts: ["will have finished", "finish", "finishes", "is finish"], ans: 0 },
+        { type: "fill", q: "G18. Complete with 'much' or 'many': How ___ books do you have?", ans: ["many"] },
+        { type: "tf", q: "G19. True or False: Every complete English sentence needs a subject and a finite verb.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "G20. Choose the best formal transition before a contrast:", opts: ["However,", "Moreover,", "Therefore,", "Similarly,"], ans: 0 }
+      ],
+      vocabulary: [
+        { type: "mcq", q: "V1. 'Accurate' means:", opts: ["Correct and exact", "Very noisy", "Slow moving", "Empty"], ans: 0 },
+        { type: "fill", q: "V2. Opposite of 'increase' (one word):", ans: ["decrease"] },
+        { type: "tf", q: "V3. True or False: 'Brief' means short in time or length.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "V4. To 'improve' a skill means to:", opts: ["Make it better", "Forget it", "Hide it", "Break it"], ans: 0 },
+        { type: "mcq", q: "V5. 'Essential' is closest in meaning to:", opts: ["Necessary", "Optional", "Rare", "Weak"], ans: 0 },
+        { type: "fill", q: "V6. Synonym of 'begin' (one word):", ans: ["start"] },
+        { type: "tf", q: "V7. True or False: 'Generous' describes someone willing to share or give.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "V8. 'Challenge' in learning means:", opts: ["A difficult task that tests ability", "A holiday break", "A pencil case", "A silent room"], ans: 0 },
+        { type: "mcq", q: "V9. 'Evaluate' means to:", opts: ["Assess value or quality", "Erase a file", "Walk away", "Sing aloud"], ans: 0 },
+        { type: "fill", q: "V10. Opposite of 'difficult' (one word):", ans: ["easy"] },
+        { type: "tf", q: "V11. True or False: 'Reliable' means trustworthy and dependable.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "V12. 'Collaborate' means to:", opts: ["Work together", "Argue loudly", "Sleep early", "Cancel plans"], ans: 0 },
+        { type: "mcq", q: "V13. 'Insufficient' means:", opts: ["Not enough", "Too loud", "Extra sweet", "Brand new"], ans: 0 },
+        { type: "fill", q: "V14. Synonym of 'rapid' (one word):", ans: ["fast", "quick"] },
+        { type: "tf", q: "V15. True or False: 'Clarify' means to make something clearer.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "V16. 'Priority' refers to something that is:", opts: ["More important than others", "Forgotten", "Unrelated", "Hidden"], ans: 0 },
+        { type: "mcq", q: "V17. 'Consistent' means:", opts: ["Acting in the same way over time", "Changing every minute", "Invisible", "Broken"], ans: 0 },
+        { type: "fill", q: "V18. Opposite of 'accept' (one word):", ans: ["refuse", "reject"] },
+        { type: "tf", q: "V19. True or False: 'Achieve' means to successfully reach a goal.", opts: ["True", "False"], ans: 0 },
+        { type: "mcq", q: "V20. 'Evidence' in an argument means:", opts: ["Facts or proof supporting a claim", "A guess without facts", "A greeting", "A music beat"], ans: 0 }
+      ],
+      listening: [
+        { type: "listen_mcq", audio: "Please open your book to page twelve.", q: "L1. Listen and choose the page number:", opts: ["12", "20", "2", "10"], ans: 0 },
+        { type: "listen_mcq", audio: "The train leaves at seven thirty in the morning.", q: "L2. When does the train leave?", opts: ["7:30 AM", "7:30 PM", "3:07 AM", "5:30 AM"], ans: 0 },
+        { type: "listen_tf", audio: "Listening practice helps improve pronunciation.", q: "L3. True or False based on the audio:", opts: ["True", "False"], ans: 0 },
+        { type: "listen_fill", audio: "Spell the word: book.", q: "L4. Write the word you heard:", ans: ["book"] },
+        { type: "listen_mcq", audio: "I would like a cup of coffee, please.", q: "L5. What does the speaker ask for?", opts: ["A cup of coffee", "A glass of milk", "A train ticket", "A blue pen"], ans: 0 },
+        { type: "listen_mcq", audio: "Our meeting is postponed until Thursday.", q: "L6. The meeting was moved to:", opts: ["Thursday", "Monday", "Friday", "Sunday"], ans: 0 },
+        { type: "listen_tf", audio: "The speaker says the exam is canceled.", q: "L7. True or False (audio says it is postponed to Thursday):", opts: ["False"], ans: 0 },
+        { type: "listen_fill", audio: "The number is fifteen.", q: "L8. Write the number in digits:", ans: ["15"] },
+        { type: "listen_mcq", audio: "Turn left at the traffic light and walk straight.", q: "L9. First, the speaker tells you to:", opts: ["Turn left", "Turn right", "Stop the car", "Go back home"], ans: 0 },
+        { type: "listen_mcq", audio: "She has been studying for two hours.", q: "L10. How long has she been studying?", opts: ["Two hours", "Two days", "Twenty minutes", "Two weeks"], ans: 0 },
+        { type: "listen_tf", audio: "Good communication requires active listening.", q: "L11. True or False based on the audio:", opts: ["True", "False"], ans: 0 },
+        { type: "listen_fill", audio: "Write the color you hear: green.", q: "L12. Color word:", ans: ["green"] },
+        { type: "listen_mcq", audio: "Please submit your assignment before Friday noon.", q: "L13. What is the deadline?", opts: ["Friday noon", "Saturday night", "Sunday morning", "Next month"], ans: 0 },
+        { type: "listen_mcq", audio: "The museum is closed on Mondays.", q: "L14. When is the museum closed?", opts: ["Mondays", "Fridays", "Weekends", "Every day"], ans: 0 },
+        { type: "listen_tf", audio: "The speaker advises finishing early.", q: "L15. Audio: 'Please submit your assignment before Friday noon.'", opts: ["True", "False"], ans: 0 },
+        { type: "listen_fill", audio: "The word is learn.", q: "L16. Write the word you heard:", ans: ["learn"] },
+        { type: "listen_mcq", audio: "Could you speak a little more slowly, please?", q: "L17. Why does the speaker ask this?", opts: ["To understand more easily", "To end the call", "To sing a song", "To buy a book"], ans: 0 },
+        { type: "listen_mcq", audio: "There are twenty-four hours in a day.", q: "L18. How many hours are in a day?", opts: ["24", "12", "7", "60"], ans: 0 },
+        { type: "listen_tf", audio: "A day has twenty-four hours.", q: "L19. True or False based on the audio:", opts: ["True", "False"], ans: 0 },
+        { type: "listen_fill", audio: "The word is lead.", q: "L20. Write the word you heard:", ans: ["lead"] }
+      ]
     };
 
-    let currentExam = null;
-    let timerInterval = null;
-    let remainingSeconds = 0;
+    let activeModule = null;
+    let activeSkill = "reading";
+    let timerId = null;
+    let timeLeft = 0;
+    const savedAnswers = { kids: {}, english: { reading: {}, grammar: {}, vocabulary: {}, listening: {} }, survey: {} };
 
-    function startExam(type) {
-      currentExam = EXAMS[type];
-      document.getElementById("exam-title").textContent = currentExam.title;
-      document.getElementById("result-container").style.display = "none";
-      document.getElementById("exam-container").style.display = "block";
+    function speakText(txt) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = "en-US";
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    }
 
-      const list = document.getElementById("questions-list");
-      list.innerHTML = "";
+    function openModule(mod) {
+      activeModule = mod;
+      document.getElementById("result-panel").style.display = "none";
+      document.getElementById("quiz-workspace").style.display = "block";
+      const tabsBar = document.getElementById("skill-tabs-bar");
 
-      currentExam.questions.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "question";
-        let optsHtml = "";
-        item.options.forEach((opt, oIdx) => {
-          optsHtml += `
-            <label class="option">
-              <input type="radio" name="q${idx}" value="${oIdx}" /> ${opt}
-            </label>
-          `;
-        });
-        div.innerHTML = `
-          <div class="q-tag">${item.skill}</div>
-          <div class="q-text">${item.q}</div>
-          ${optsHtml}
-        `;
-        list.appendChild(div);
-      });
+      if (mod === "kids") {
+        document.getElementById("workspace-title").textContent = "اختبار جاهزية الأطفال المصوّر (إنجليزية • علوم • رياضيات)";
+        tabsBar.style.display = "none";
+        startTimer(20 * 60);
+        renderKidsQuestions();
+      } else if (mod === "english") {
+        document.getElementById("workspace-title").textContent = "اختبار تحديد مستوى اللغة الإنجليزية (80 فقرة • 4 مهارات)";
+        tabsBar.style.display = "flex";
+        activeSkill = "reading";
+        highlightTab("reading");
+        startTimer(45 * 60);
+        renderEnglishSkill("reading");
+      } else {
+        document.getElementById("workspace-title").textContent = "استبيان خلفية الطلاب في التخصصات الأخرى — Elev8";
+        tabsBar.style.display = "none";
+        clearInterval(timerId);
+        document.getElementById("countdown").textContent = "بدون مؤقت";
+        renderSurvey();
+      }
 
-      remainingSeconds = currentExam.minutes * 60;
-      updateTimerDisplay();
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        remainingSeconds--;
-        updateTimerDisplay();
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          finishExam();
+      document.getElementById("quiz-workspace").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function startTimer(sec) {
+      clearInterval(timerId);
+      timeLeft = sec;
+      paintTimer();
+      timerId = setInterval(() => {
+        timeLeft--;
+        paintTimer();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          submitActiveModule();
         }
       }, 1000);
-
-      document.getElementById("exam-container").scrollIntoView({ behavior: "smooth" });
     }
 
-    function updateTimerDisplay() {
-      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
-      const secs = String(remainingSeconds % 60).padStart(2, "0");
-      document.getElementById("timer").textContent = `${mins}:${secs}`;
+    function paintTimer() {
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const s = String(timeLeft % 60).padStart(2, "0");
+      document.getElementById("countdown").textContent = `${m}:${s}`;
     }
 
-    function finishExam() {
-      clearInterval(timerInterval);
-      if (!currentExam) return;
+    function renderKidsQuestions() {
+      const holder = document.getElementById("questions-holder");
+      holder.innerHTML = "";
+      KIDS_QUESTIONS.forEach((item, i) => {
+        const prev = savedAnswers.kids[i];
+        const optsHtml = item.options.map((o, idx) => `
+          <label class="opt-label">
+            <input type="radio" name="kid_q_${i}" value="${idx}" ${prev === idx ? "checked" : ""} onchange="savedAnswers.kids[${i}]=${idx}" />
+            ${o}
+          </label>
+        `).join("");
 
-      const name = document.getElementById("student-name").value.trim() || "طالب / متدرب Elev8";
-      const skillStats = {};
-      let totalCorrect = 0;
-
-      currentExam.questions.forEach((item, idx) => {
-        if (!skillStats[item.skill]) {
-          skillStats[item.skill] = { correct: 0, total: 0 };
-        }
-        skillStats[item.skill].total++;
-
-        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-        if (selected && Number(selected.value) === item.answer) {
-          skillStats[item.skill].correct++;
-          totalCorrect++;
-        }
-      });
-
-      const pct = Math.round((totalCorrect / currentExam.questions.length) * 100);
-      document.getElementById("cert-line").innerHTML =
-        `<strong>الاسم:</strong> ${name} | <strong>الدرجة الإجمالية:</strong> ${totalCorrect} من ${currentExam.questions.length} (${pct}%) | <strong>المنصة:</strong> Elev8 (eleve8learn2lead@gmail.com)`;
-
-      const breakdownEl = document.getElementById("breakdown");
-      breakdownEl.innerHTML = "";
-      Object.entries(skillStats).forEach(([skill, st]) => {
-        const sPct = Math.round((st.correct / st.total) * 100);
-        breakdownEl.innerHTML += `
-          <div class="stat">
-            <div><strong>${skill}</strong></div>
-            <div>${st.correct} / ${st.total} (${sPct}%)</div>
+        holder.innerHTML += `
+          <div class="q-box">
+            <div class="q-meta">${item.subj}</div>
+            <div class="q-prompt">${item.q}</div>
+            <div class="visual-box">${svgIcon(item.svg)}</div>
+            ${optsHtml}
           </div>
         `;
       });
-
-      let rec = "توصية التأسيس: يُنصح بالالتحاق بمسار التأسيس التدريجي المكثف لبناء الأساس بثقة قبل اختبارات القبول.";
-      if (pct >= 80) {
-        rec = "توصية التأسيس: جاهزية جيدة جدًا، ويُنصح بالتركيز على الإثراء اللغوي والمصطلحات الأكاديمية للمدارس الدولية.";
-      } else if (pct >= 50) {
-        rec = "توصية التأسيس: جاهزية متوسطة، ويُنصح ببرنامج تأسيسي موجّه لتقوية المحاور الأقل درجة.";
-      }
-
-      document.getElementById("recommendation").textContent = rec;
-      document.getElementById("exam-container").style.display = "none";
-      document.getElementById("result-container").style.display = "block";
-      document.getElementById("result-container").scrollIntoView({ behavior: "smooth" });
     }
 
-    function cancelExam() {
-      clearInterval(timerInterval);
-      document.getElementById("exam-container").style.display = "none";
-      document.getElementById("result-container").style.display = "none";
+    function switchSkill(skill) {
+      activeSkill = skill;
+      highlightTab(skill);
+      renderEnglishSkill(skill);
+    }
+
+    function highlightTab(skill) {
+      const map = ["reading", "grammar", "vocabulary", "listening"];
+      document.querySelectorAll(".skill-tab").forEach((btn, i) => {
+        btn.classList.toggle("active", map[i] === skill);
+      });
+    }
+
+    function renderEnglishSkill(skill) {
+      const holder = document.getElementById("questions-holder");
+      holder.innerHTML = "";
+      const list = ENGLISH_SKILLS[skill];
+      const store = savedAnswers.english[skill];
+
+      list.forEach((item, i) => {
+        const prev = store[i];
+        let bodyHtml = "";
+
+        if (item.audio) {
+          bodyHtml += `<div style="margin-bottom:8px;"><button type="button" class="btn btn-teal" style="width:auto; padding:6px 12px;" onclick="speakText(\`${item.audio.replace(/`/g, "")}\`)">🔊 استمع للنص</button></div>`;
+        }
+
+        if (item.type === "fill" || item.type === "listen_fill") {
+          bodyHtml += `<input type="text" class="text-ans" value="${prev || ""}" placeholder="اكتب إجابتك هنا..." oninput="savedAnswers.english['${skill}'][${i}] = this.value" />`;
+        } else {
+          bodyHtml += item.opts.map((o, idx) => `
+            <label class="opt-label">
+              <input type="radio" name="eng_${skill}_${i}" value="${idx}" ${prev === idx ? "checked" : ""} onchange="savedAnswers.english['${skill}'][${i}]=${idx}" />
+              ${o}
+            </label>
+          `).join("");
+        }
+
+        holder.innerHTML += `
+          <div class="q-box">
+            <div class="q-meta">${skill.toUpperCase()} • فقرة ${i + 1} من 20</div>
+            <div class="q-prompt">${item.q}</div>
+            ${bodyHtml}
+          </div>
+        `;
+      });
+    }
+
+    function renderSurvey() {
+      const holder = document.getElementById("questions-holder");
+      holder.innerHTML = "";
+      SURVEY_QUESTIONS.forEach((item) => {
+        const prev = savedAnswers.survey[item.id] || "";
+        let inputHtml = "";
+        if (item.type === "select") {
+          inputHtml = `<select class="select-ans" onchange="savedAnswers.survey['${item.id}']=this.value">
+            <option value="">-- اختر من القائمة --</option>
+            ${item.opts.map(o => `<option value="${o}" ${prev === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>`;
+        } else {
+          inputHtml = `<input type="text" class="text-ans" value="${prev}" placeholder="${item.placeholder || ""}" oninput="savedAnswers.survey['${item.id}']=this.value" />`;
+        }
+        holder.innerHTML += `
+          <div class="q-box">
+            <div class="q-prompt">${item.label}</div>
+            ${inputHtml}
+          </div>
+        `;
+      });
+    }
+
+    function submitActiveModule() {
+      clearInterval(timerId);
+      const name = document.getElementById("participant-name").value.trim() || "مشارك منصة Elev8";
+      const breakdown = document.getElementById("scores-breakdown");
+      breakdown.innerHTML = "";
+
+      if (activeModule === "kids") {
+        const subjMap = { English: { c: 0, t: 0 }, Science: { c: 0, t: 0 }, Math: { c: 0, t: 0 } };
+        let total = 0;
+        KIDS_QUESTIONS.forEach((q, i) => {
+          subjMap[q.subj].t++;
+          if (savedAnswers.kids[i] === q.ans) {
+            subjMap[q.subj].c++;
+            total++;
+          }
+        });
+        const pct = Math.round((total / KIDS_QUESTIONS.length) * 100);
+        document.getElementById("summary-line").innerHTML = `<strong>الاسم:</strong> ${name} | <strong>النتيجة الكلية:</strong> ${total} من ${KIDS_QUESTIONS.length} (${pct}%)`;
+        Object.entries(subjMap).forEach(([k, v]) => {
+          breakdown.innerHTML += `<div class="score-box"><strong>${k}</strong><div>${v.c} / ${v.t}</div></div>`;
+        });
+        document.getElementById("track-recommendation").textContent =
+          pct >= 75 ? "التوصية: جاهزية جيدة للالتحاق ببرامج التأسيس المتقدمة للمدارس الدولية وأقسام الإنجليزية."
+          : "التوصية: يُنصح ببرنامج تأسيس تدريجي بصري وتفاعلي لتعزيز الحروف والعلوم والرياضيات قبل دخول المدرسة.";
+      } else if (activeModule === "english") {
+        let grandCorrect = 0;
+        const skillNames = { reading: "Reading", grammar: "Grammar & Writing", vocabulary: "Vocabulary", listening: "Listening" };
+        Object.keys(ENGLISH_SKILLS).forEach((sk) => {
+          let c = 0;
+          ENGLISH_SKILLS[sk].forEach((item, idx) => {
+            const val = savedAnswers.english[sk][idx];
+            if (Array.isArray(item.ans)) {
+              const cleaned = String(val || "").trim().toLowerCase();
+              if (item.ans.some(a => a.toLowerCase() === cleaned)) c++;
+            } else if (val === item.ans) {
+              c++;
+            }
+          });
+          grandCorrect += c;
+          breakdown.innerHTML += `<div class="score-box"><strong>${skillNames[sk]}</strong><div>${c} / 20</div></div>`;
+        });
+        const pct = Math.round((grandCorrect / 80) * 100);
+        let level = "A1–A2 (مبتدئ / ما قبل المتوسط)";
+        if (pct >= 85) level = "C1–C2 (متقدم / إتقان أكاديمي)";
+        else if (pct >= 65) level = "B2 (فوق المتوسط)";
+        else if (pct >= 45) level = "B1 (متوسط)";
+        document.getElementById("summary-line").innerHTML = `<strong>الاسم:</strong> ${name} | <strong>الدرجة:</strong> ${grandCorrect} / 80 (${pct}%) | <strong>المستوى التقديري:</strong> ${level}`;
+        document.getElementById("track-recommendation").textContent = `التوصية: المستوى التقديري (${level}) — يُنصح بتأكيد المسار عبر الجلسة التشخيصية على منصة Elev8.`;
+      } else {
+        const s1 = savedAnswers.survey.s1 || "لم يُحدد";
+        const s3 = savedAnswers.survey.s3 || "لم يُحدد";
+        const s4 = savedAnswers.survey.s4 || "لم يُحدد";
+        document.getElementById("summary-line").innerHTML = `<strong>الاسم:</strong> ${name} — ملخص استبيان الخلفية الأكاديمية والتخصصية`;
+        breakdown.innerHTML = `
+          <div class="score-box"><strong>المجال</strong><div>${s1}</div></div>
+          <div class="score-box"><strong>الخلفية اللغوية</strong><div>${s3}</div></div>
+          <div class="score-box"><strong>الأولوية</strong><div>${s4}</div></div>
+        `;
+        document.getElementById("track-recommendation").textContent =
+          "تم تسجيل اختيارات الاستبيان في التقرير؛ يمكنك طباعته كـ PDF أو إرساله عبر البريد eleve8learn2lead@gmail.com لترشيح الخطة المناسبة.";
+      }
+
+      document.getElementById("quiz-workspace").style.display = "none";
+      document.getElementById("result-panel").style.display = "block";
+      document.getElementById("result-panel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function backToHome() {
+      clearInterval(timerId);
+      document.getElementById("quiz-workspace").style.display = "none";
+      document.getElementById("result-panel").style.display = "none";
+      document.getElementById("modules-grid").scrollIntoView({ behavior: "smooth" });
     }
   </script>
 </body>
