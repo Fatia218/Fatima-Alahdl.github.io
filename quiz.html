@@ -7,9 +7,7 @@
   <style>
     :root {
       --charcoal: #263238;
-      --slate: #455a64;
       --terracotta: #d84315;
-      --terracotta-dark: #bf360c;
       --teal: #2a7b88;
       --teal-soft: #e6f4f6;
       --bg: #f4f6f8;
@@ -39,12 +37,6 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .brand-word {
       font-size: 26px;
       font-weight: 800;
@@ -52,11 +44,7 @@
       letter-spacing: -0.5px;
     }
 
-    .brand-eight {
-      color: var(--terracotta);
-      position: relative;
-      display: inline-block;
-    }
+    .brand-eight { color: var(--terracotta); }
 
     .brand-tagline {
       font-size: 11px;
@@ -100,13 +88,13 @@
       border: 1px solid var(--border);
       border-right: 5px solid var(--teal);
       border-radius: 14px;
-      padding: 22px 18px;
+      padding: 20px 18px;
       margin-bottom: 20px;
     }
 
     .hero-card h1 {
       margin: 0 0 8px;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--charcoal);
     }
 
@@ -321,11 +309,9 @@
 </head>
 <body>
   <header>
-    <div class="brand">
-      <div>
-        <span class="brand-word">Elev<span class="brand-eight">8</span></span>
-        <span class="brand-tagline">LEARN 2 LEAD</span>
-      </div>
+    <div dir="ltr" style="text-align:left;">
+      <span class="brand-word">Elev<span class="brand-eight">8</span></span>
+      <span class="brand-tagline">LEARN 2 LEAD</span>
     </div>
     <nav class="nav-actions">
       <a class="chip-link primary-link" href="https://elev8t.netlify.app" target="_blank" rel="noopener">منصة Elev8</a>
@@ -422,7 +408,7 @@
         apple: `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="36" r="18" fill="#d84315"/><path d="M32 18c2-6 8-8 11-6-1 5-5 8-11 6z" fill="#2e7d32"/><rect x="30" y="12" width="4" height="8" rx="2" fill="#5d4037"/></svg>`,
         sun: `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="#fbc02d"/><g stroke="#f57f17" stroke-width="3"><line x1="32" y1="4" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="60"/><line x1="4" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="60" y2="32"/></g></svg>`,
         plant: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M20 42h24l-3 14H23l-3-14z" fill="#d84315"/><path d="M32 42V20" stroke="#2e7d32" stroke-width="4"/><ellipse cx="24" cy="26" rx="8" ry="5" fill="#43a047"/><ellipse cx="40" cy="22" rx="8" ry="5" fill="#43a047"/></svg>`,
-        rock: `<svg width="64" height="64" viewBox="0 0 64 64"><polygon points="14,48 22,24 44,20 52,46" fill="#78909c"/></svg>`,
+        rock: `<svg width="72" height="56" viewBox="0 0 72 56"><path d="M12 44 L18 22 L38 14 L58 24 L62 44 Z" fill="#78909c" stroke="#455a64" stroke-width="2"/><path d="M24 26 L36 22 L32 34 Z" fill="#90a4ae"/></svg>`,
         triangle: `<svg width="64" height="64" viewBox="0 0 64 64"><polygon points="32,12 10,50 54,50" fill="none" stroke="#2a7b88" stroke-width="4"/></svg>`,
         circle: `<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#d84315" stroke-width="4"/></svg>`,
         square: `<svg width="64" height="64" viewBox="0 0 64 64"><rect x="14" y="14" width="36" height="36" fill="none" stroke="#263238" stroke-width="4"/></svg>`,
@@ -432,32 +418,32 @@
         eye: `<svg width="72" height="50" viewBox="0 0 72 50"><ellipse cx="36" cy="25" rx="28" ry="15" fill="#fff" stroke="#263238" stroke-width="3"/><circle cx="36" cy="25" r="7" fill="#2a7b88"/></svg>`,
         ear: `<svg width="64" height="64" viewBox="0 0 64 64"><path d="M38 14c-11 0-18 8-18 18 0 6 3 11 5 15 2 4 1 9 7 9 5 0 8-4 8-9 0-4-3-7-3-11 0-4 3-7 3-11 0-5-4-9-10-9z" fill="none" stroke="#d84315" stroke-width="3.5"/></svg>`
       };
-      return icons[type] || icons.star3 || icons.stars3;
+      return icons[type] || icons.stars3;
     }
 
     const KIDS_QUESTIONS = [
-      { subj: "English", q: "1. انظر إلى الصورة: ما الكلمة الإنجليزية المناسبة؟", svg: "apple", options: ["Apple", "Book", "Chair", "Bus"], ans: 0 },
-      { subj: "English", q: "2. انظر إلى الصورة: ما الكلمة الإنجليزية المناسبة؟", svg: "sun", options: ["Moon", "Sun", "Star", "Tree"], ans: 1 },
-      { subj: "English", q: "3. انظر إلى الشكل: ما اسمه بالإنجليزية؟", svg: "circle", options: ["Triangle", "Square", "Circle", "Line"], ans: 2 },
-      { subj: "English", q: "4. انظر إلى الشكل: ما اسمه بالإنجليزية؟", svg: "triangle", options: ["Circle", "Triangle", "Star", "Box"], ans: 1 },
-      { subj: "English", q: "5. اختر الحرف الأول لصوت (B) في كلمة Ball:", svg: "stars3", options: ["B", "D", "P", "S"], ans: 0 },
-      { subj: "English", q: "6. اختر الكلمة الصحيحة للتحية عند الصباح:", svg: "sun", options: ["Good night", "Good morning", "Goodbye", "Sorry"], ans: 1 },
-      { subj: "English", q: "7. أكمل الجملة: 'I ___ five years old.'", svg: "stars4", options: ["am", "is", "are", "has"], ans: 0 },
+      { subj: "English", q: "1. Look at the picture. Which word matches it?", svg: "apple", options: ["Apple", "Book", "Chair", "Bus"], ans: 0 },
+      { subj: "English", q: "2. Look at the picture. Which word matches it?", svg: "sun", options: ["Moon", "Sun", "Star", "Tree"], ans: 1 },
+      { subj: "English", q: "3. Look at the shape. What is its name?", svg: "circle", options: ["Triangle", "Square", "Circle", "Line"], ans: 2 },
+      { subj: "English", q: "4. Look at the shape. What is its name?", svg: "triangle", options: ["Circle", "Triangle", "Star", "Box"], ans: 1 },
+      { subj: "English", q: "5. Choose the starting sound for 'Ball':", svg: "stars3", options: ["B", "D", "P", "S"], ans: 0 },
+      { subj: "English", q: "6. Choose the morning greeting:", svg: "sun", options: ["Good night", "Good morning", "Goodbye", "Sorry"], ans: 1 },
+      { subj: "English", q: "7. Complete: 'I ___ five years old.'", svg: "stars4", options: ["am", "is", "are", "has"], ans: 0 },
 
-      { subj: "Science", q: "8. انظر إلى الصورة: أيها كائن حي ينمو ويحتاج ماءً وضوءًا؟", svg: "plant", options: ["نبتة خضراء", "حجر صلب", "قطعة معدن", "مكعب خشبي"], ans: 0 },
-      { subj: "Science", q: "9. انظر إلى الصورة: ما الذي يمثل جسمًا غير حي؟", svg: "rock", options: ["نبتة خضراء", "حجر صلب", "عصفور", "سمكة"], ans: 1 },
-      { subj: "Science", q: "10. انظر إلى الصورة: أي حاسة تمثلها هذه الصورة؟", svg: "eye", options: ["البصر (Sight)", "السمع (Hearing)", "الذوق (Taste)", "اللمس (Touch)"], ans: 0 },
-      { subj: "Science", q: "11. انظر إلى الصورة: أي حاسة تمثلها هذه الصورة؟", svg: "ear", options: ["الشم (Smell)", "السمع (Hearing)", "البصر (Sight)", "التذوق (Taste)"], ans: 1 },
-      { subj: "Science", q: "12. انظر إلى الصورة: ما العنصر الضروري للحياة والري؟", svg: "droplet", options: ["الماء (Water)", "الرمل", "الحديد", "البلاستيك"], ans: 0 },
-      { subj: "Science", q: "13. مصدر الضوء والحرارة الأساسي في النهار هو:", svg: "sun", options: ["الشمس (Sun)", "الوسادة", "الممحاة", "المسطرة"], ans: 0 },
+      { subj: "Science", q: "8. Look at the picture. Which one is a living thing?", svg: "plant", options: ["Green plant", "Hard rock", "Metal piece", "Wooden block"], ans: 0 },
+      { subj: "Science", q: "9. Look at the picture. Which one is non-living?", svg: "rock", options: ["Green plant", "Hard rock", "Bird", "Fish"], ans: 1 },
+      { subj: "Science", q: "10. Look at the picture. Which sense does it show?", svg: "eye", options: ["Sight", "Hearing", "Smell", "Taste"], ans: 0 },
+      { subj: "Science", q: "11. Look at the picture. Which sense does it show?", svg: "ear", options: ["Smell", "Hearing", "Sight", "Taste"], ans: 1 },
+      { subj: "Science", q: "12. Look at the picture. What is this?", svg: "droplet", options: ["Water", "Sand", "Iron", "Plastic"], ans: 0 },
+      { subj: "Science", q: "13. What gives us light and warmth in the daytime?", svg: "sun", options: ["The Sun", "A pillow", "An eraser", "A ruler"], ans: 0 },
 
-      { subj: "Math", q: "14. عدّ الدوائر في الصورة: كم عددها؟", svg: "stars3", options: ["2", "3", "4", "5"], ans: 1 },
-      { subj: "Math", q: "15. عدّ الأشكال في الصورة: كم عددها؟", svg: "stars4", options: ["3", "4", "5", "6"], ans: 1 },
-      { subj: "Math", q: "16. انظر إلى الشكل: كم عدد أضلاع المثلث؟", svg: "triangle", options: ["2", "3", "4", "6"], ans: 1 },
-      { subj: "Math", q: "17. انظر إلى الشكل: كم عدد أضلاع المربع؟", svg: "square", options: ["2", "3", "4", "5"], ans: 2 },
-      { subj: "Math", q: "18. ما العدد الذي يأتي مباشرة بعد 9؟", svg: "stars4", options: ["8", "10", "11", "7"], ans: 1 },
-      { subj: "Math", q: "19. إذا كان لديك تفاحتان وأضفت تفاحة واحدة، فالمجموع:", svg: "apple", options: ["2", "3", "4", "5"], ans: 1 },
-      { subj: "Math", q: "20. أي عدد أكبر من 12؟", svg: "stars4", options: ["9", "10", "15", "8"], ans: 2 }
+      { subj: "Math", q: "14. Count the circles in the picture. How many?", svg: "stars3", options: ["2", "3", "4", "5"], ans: 1 },
+      { subj: "Math", q: "15. Count the shapes in the picture. How many?", svg: "stars4", options: ["3", "4", "5", "6"], ans: 1 },
+      { subj: "Math", q: "16. How many sides does a triangle have?", svg: "triangle", options: ["2", "3", "4", "6"], ans: 1 },
+      { subj: "Math", q: "17. How many sides does a square have?", svg: "square", options: ["2", "3", "4", "5"], ans: 2 },
+      { subj: "Math", q: "18. Which number comes right after 9?", svg: "stars4", options: ["8", "10", "11", "7"], ans: 1 },
+      { subj: "Math", q: "19. 2 apples + 1 apple = ?", svg: "apple", options: ["2", "3", "4", "5"], ans: 1 },
+      { subj: "Math", q: "20. Which number is greater than 12?", svg: "stars4", options: ["9", "10", "15", "8"], ans: 2 }
     ];
 
     const SURVEY_QUESTIONS = [
@@ -494,7 +480,7 @@
       grammar: [
         { type: "mcq", q: "G1. She ___ English every day.", opts: ["studies", "study", "studying", "studied"], ans: 0 },
         { type: "fill", q: "G2. Complete with 'am', 'is', or 'are': They ___ ready for the test.", ans: ["are"] },
-        { type: "tf", q: "G3. True or False: 'Childrens' is the standard plural of 'child'.", opts: ["False"], ans: 0 },
+        { type: "tf", q: "G3. True or False: 'Childrens' is the standard plural of 'child'.", opts: ["True", "False"], ans: 1 },
         { type: "mcq", q: "G4. Yesterday, we ___ a great workshop.", opts: ["attended", "attend", "attending", "attends"], ans: 0 },
         { type: "mcq", q: "G5. Choose the grammatically correct sentence:", opts: ["He doesn't know the answer.", "He don't know the answer.", "He not know the answer.", "He isn't know the answer."], ans: 0 },
         { type: "fill", q: "G6. Complete the comparative: English is ___ (easy) than I thought.", ans: ["easier"] },
@@ -542,7 +528,7 @@
         { type: "listen_fill", audio: "Spell the word: book.", q: "L4. Write the word you heard:", ans: ["book"] },
         { type: "listen_mcq", audio: "I would like a cup of coffee, please.", q: "L5. What does the speaker ask for?", opts: ["A cup of coffee", "A glass of milk", "A train ticket", "A blue pen"], ans: 0 },
         { type: "listen_mcq", audio: "Our meeting is postponed until Thursday.", q: "L6. The meeting was moved to:", opts: ["Thursday", "Monday", "Friday", "Sunday"], ans: 0 },
-        { type: "listen_tf", audio: "The speaker says the exam is canceled.", q: "L7. True or False (audio says it is postponed to Thursday):", opts: ["False"], ans: 0 },
+        { type: "listen_tf", audio: "The speaker says the exam is postponed until Thursday.", q: "L7. True or False (audio says it is postponed to Thursday):", opts: ["True", "False"], ans: 0 },
         { type: "listen_fill", audio: "The number is fifteen.", q: "L8. Write the number in digits:", ans: ["15"] },
         { type: "listen_mcq", audio: "Turn left at the traffic light and walk straight.", q: "L9. First, the speaker tells you to:", opts: ["Turn left", "Turn right", "Stop the car", "Go back home"], ans: 0 },
         { type: "listen_mcq", audio: "She has been studying for two hours.", q: "L10. How long has she been studying?", opts: ["Two hours", "Two days", "Twenty minutes", "Two weeks"], ans: 0 },
@@ -550,7 +536,7 @@
         { type: "listen_fill", audio: "Write the color you hear: green.", q: "L12. Color word:", ans: ["green"] },
         { type: "listen_mcq", audio: "Please submit your assignment before Friday noon.", q: "L13. What is the deadline?", opts: ["Friday noon", "Saturday night", "Sunday morning", "Next month"], ans: 0 },
         { type: "listen_mcq", audio: "The museum is closed on Mondays.", q: "L14. When is the museum closed?", opts: ["Mondays", "Fridays", "Weekends", "Every day"], ans: 0 },
-        { type: "listen_tf", audio: "The speaker advises finishing early.", q: "L15. Audio: 'Please submit your assignment before Friday noon.'", opts: ["True", "False"], ans: 0 },
+        { type: "listen_tf", audio: "Please submit your assignment before Friday noon.", q: "L15. True or False: The deadline mentioned is Friday noon.", opts: ["True", "False"], ans: 0 },
         { type: "listen_fill", audio: "The word is learn.", q: "L16. Write the word you heard:", ans: ["learn"] },
         { type: "listen_mcq", audio: "Could you speak a little more slowly, please?", q: "L17. Why does the speaker ask this?", opts: ["To understand more easily", "To end the call", "To sing a song", "To buy a book"], ans: 0 },
         { type: "listen_mcq", audio: "There are twenty-four hours in a day.", q: "L18. How many hours are in a day?", opts: ["24", "12", "7", "60"], ans: 0 },
