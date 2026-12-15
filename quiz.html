@@ -239,6 +239,8 @@
       font-weight: 700;
       margin-bottom: 10px;
       color: var(--charcoal);
+      unicode-bidi: plaintext;
+      text-align: right;
     }
 
     .visual-box {
@@ -259,6 +261,8 @@
       margin: 6px 0;
       cursor: pointer;
       font-size: 14px;
+      unicode-bidi: plaintext;
+      text-align: right;
     }
 
     .text-ans, .select-ans {
@@ -354,6 +358,7 @@
         <button class="btn btn-dark" onclick="openModule('survey')">ابدأ استبيان التخصصات</button>
       </article>
     </section>
+
     <section id="quiz-workspace" class="panel">
       <div class="panel-bar">
         <span id="workspace-title">الاختبار</span>
@@ -402,6 +407,7 @@
     <div>الموقع الرسمي: <a href="https://elev8t.netlify.app" target="_blank" rel="noopener">https://elev8t.netlify.app</a></div>
     <div>البريد الإلكتروني: <a href="mailto:eleve8learn2lead@gmail.com">eleve8learn2lead@gmail.com</a></div>
   </footer>
+
   <script>
     function svgIcon(type) {
       const icons = {
@@ -422,28 +428,28 @@
     }
 
     const KIDS_QUESTIONS = [
-      { subj: "English", q: "1. Look at the picture. Which word matches it?", svg: "apple", options: ["Apple", "Book", "Chair", "Bus"], ans: 0 },
-      { subj: "English", q: "2. Look at the picture. Which word matches it?", svg: "sun", options: ["Moon", "Sun", "Star", "Tree"], ans: 1 },
-      { subj: "English", q: "3. Look at the shape. What is its name?", svg: "circle", options: ["Triangle", "Square", "Circle", "Line"], ans: 2 },
-      { subj: "English", q: "4. Look at the shape. What is its name?", svg: "triangle", options: ["Circle", "Triangle", "Star", "Box"], ans: 1 },
-      { subj: "English", q: "5. Choose the starting sound for 'Ball':", svg: "stars3", options: ["B", "D", "P", "S"], ans: 0 },
-      { subj: "English", q: "6. Choose the morning greeting:", svg: "sun", options: ["Good night", "Good morning", "Goodbye", "Sorry"], ans: 1 },
-      { subj: "English", q: "7. Complete: 'I ___ five years old.'", svg: "stars4", options: ["am", "is", "are", "has"], ans: 0 },
+      { subj: "English", q: "1. انظر إلى الصورة: أي كلمة إنجليزية تدل عليها؟", svg: "apple", options: ["Apple", "Book", "Chair", "Bus"], ans: 0 },
+      { subj: "English", q: "2. انظر إلى الصورة: أي كلمة إنجليزية تدل عليها؟", svg: "sun", options: ["Moon", "Sun", "Star", "Tree"], ans: 1 },
+      { subj: "English", q: "3. انظر إلى الشكل: ما اسمه باللغة الإنجليزية؟", svg: "circle", options: ["Triangle", "Square", "Circle", "Line"], ans: 2 },
+      { subj: "English", q: "4. انظر إلى الشكل: ما اسمه باللغة الإنجليزية؟", svg: "triangle", options: ["Circle", "Triangle", "Star", "Box"], ans: 1 },
+      { subj: "English", q: "5. اختر الحرف الذي تبدأ به كلمة كرة (Ball):", svg: "stars3", options: ["B", "D", "P", "S"], ans: 0 },
+      { subj: "English", q: "6. اختر تحية الصباح باللغة الإنجليزية:", svg: "sun", options: ["Good night", "Good morning", "Goodbye", "Sorry"], ans: 1 },
+      { subj: "English", q: "7. أكمل الجملة: عمري خمس سنوات (I ___ five years old):", svg: "stars4", options: ["am", "is", "are", "has"], ans: 0 },
 
-      { subj: "Science", q: "8. Look at the picture. Which one is a living thing?", svg: "plant", options: ["Green plant", "Hard rock", "Metal piece", "Wooden block"], ans: 0 },
-      { subj: "Science", q: "9. Look at the picture. Which one is non-living?", svg: "rock", options: ["Green plant", "Hard rock", "Bird", "Fish"], ans: 1 },
-      { subj: "Science", q: "10. Look at the picture. Which sense does it show?", svg: "eye", options: ["Sight", "Hearing", "Smell", "Taste"], ans: 0 },
-      { subj: "Science", q: "11. Look at the picture. Which sense does it show?", svg: "ear", options: ["Smell", "Hearing", "Sight", "Taste"], ans: 1 },
-      { subj: "Science", q: "12. Look at the picture. What is this?", svg: "droplet", options: ["Water", "Sand", "Iron", "Plastic"], ans: 0 },
-      { subj: "Science", q: "13. What gives us light and warmth in the daytime?", svg: "sun", options: ["The Sun", "A pillow", "An eraser", "A ruler"], ans: 0 },
+      { subj: "Science", q: "8. انظر إلى الصورة: أي مما يلي يُعدّ كائنًا حيًا؟", svg: "plant", options: ["Green plant", "Hard rock", "Metal piece", "Wooden block"], ans: 0 },
+      { subj: "Science", q: "9. انظر إلى الصورة: أي مما يلي يُعدّ جمادًا (غير حي)؟", svg: "rock", options: ["Green plant", "Hard rock", "Bird", "Fish"], ans: 1 },
+      { subj: "Science", q: "10. انظر إلى الصورة: أي حاسة توضحها؟", svg: "eye", options: ["Sight", "Hearing", "Smell", "Taste"], ans: 0 },
+      { subj: "Science", q: "11. انظر إلى الصورة: أي حاسة توضحها؟", svg: "ear", options: ["Smell", "Hearing", "Sight", "Taste"], ans: 1 },
+      { subj: "Science", q: "12. انظر إلى الصورة: ما هذا الشيء؟", svg: "droplet", options: ["Water", "Sand", "Iron", "Plastic"], ans: 0 },
+      { subj: "Science", q: "13. ما الذي يعطينا الضوء والدفء في النهار؟", svg: "sun", options: ["The Sun", "A pillow", "An eraser", "A ruler"], ans: 0 },
 
-      { subj: "Math", q: "14. Count the circles in the picture. How many?", svg: "stars3", options: ["2", "3", "4", "5"], ans: 1 },
-      { subj: "Math", q: "15. Count the shapes in the picture. How many?", svg: "stars4", options: ["3", "4", "5", "6"], ans: 1 },
-      { subj: "Math", q: "16. How many sides does a triangle have?", svg: "triangle", options: ["2", "3", "4", "6"], ans: 1 },
-      { subj: "Math", q: "17. How many sides does a square have?", svg: "square", options: ["2", "3", "4", "5"], ans: 2 },
-      { subj: "Math", q: "18. Which number comes right after 9?", svg: "stars4", options: ["8", "10", "11", "7"], ans: 1 },
-      { subj: "Math", q: "19. 2 apples + 1 apple = ?", svg: "apple", options: ["2", "3", "4", "5"], ans: 1 },
-      { subj: "Math", q: "20. Which number is greater than 12?", svg: "stars4", options: ["9", "10", "15", "8"], ans: 2 }
+      { subj: "Math", q: "14. عدّ الدوائر في الصورة: كم عددها؟", svg: "stars3", options: ["2", "3", "4", "5"], ans: 1 },
+      { subj: "Math", q: "15. عدّ الأشكال في الصورة: كم عددها؟", svg: "stars4", options: ["3", "4", "5", "6"], ans: 1 },
+      { subj: "Math", q: "16. كم عدد أضلاع المثلث؟", svg: "triangle", options: ["2", "3", "4", "6"], ans: 1 },
+      { subj: "Math", q: "17. كم عدد أضلاع المربع؟", svg: "square", options: ["2", "3", "4", "5"], ans: 2 },
+      { subj: "Math", q: "18. ما العدد الذي يأتي مباشرة بعد 9؟", svg: "stars4", options: ["8", "10", "11", "7"], ans: 1 },
+      { subj: "Math", q: "19. تفاحتان + تفاحة واحدة = كم؟", svg: "apple", options: ["2", "3", "4", "5"], ans: 1 },
+      { subj: "Math", q: "20. أي عدد أكبر من 12؟", svg: "stars4", options: ["9", "10", "15", "8"], ans: 2 }
     ];
 
     const SURVEY_QUESTIONS = [
@@ -454,6 +460,7 @@
       { id: "s5", label: "5. الهدف الزمني الرئيسي خلال الأشهر القادمة:", type: "text", placeholder: "مثال: اجتياز اختبار STEP أو تحسين الإنجليزية الطبية خلال 3 أشهر..." },
       { id: "s6", label: "6. ملاحظات إضافية أو تحديات تود مشاركتها مع فريق Elev8:", type: "text", placeholder: "اكتب أي تفاصيل تساعدنا في ترشيح الخطة الأنسب لك..." }
     ];
+
     const ENGLISH_SKILLS = {
       reading: [
         { type: "mcq", q: "R1. Read: 'Ahmed wakes up early to prepare for his morning classes.' Why does Ahmed wake up early?", opts: ["To prepare for classes", "To sleep late", "To travel abroad", "To close the shop"], ans: 0 },
@@ -616,7 +623,7 @@
       KIDS_QUESTIONS.forEach((item, i) => {
         const prev = savedAnswers.kids[i];
         const optsHtml = item.options.map((o, idx) => `
-          <label class="opt-label">
+          <label class="opt-label" dir="ltr">
             <input type="radio" name="kid_q_${i}" value="${idx}" ${prev === idx ? "checked" : ""} onchange="savedAnswers.kids[${i}]=${idx}" />
             ${o}
           </label>
@@ -625,7 +632,7 @@
         holder.innerHTML += `
           <div class="q-box">
             <div class="q-meta">${item.subj}</div>
-            <div class="q-prompt">${item.q}</div>
+            <div class="q-prompt" dir="auto">${item.q}</div>
             <div class="visual-box">${svgIcon(item.svg)}</div>
             ${optsHtml}
           </div>
@@ -664,7 +671,7 @@
           bodyHtml += `<input type="text" class="text-ans" value="${prev || ""}" placeholder="اكتب إجابتك هنا..." oninput="savedAnswers.english['${skill}'][${i}] = this.value" />`;
         } else {
           bodyHtml += item.opts.map((o, idx) => `
-            <label class="opt-label">
+            <label class="opt-label" dir="ltr">
               <input type="radio" name="eng_${skill}_${i}" value="${idx}" ${prev === idx ? "checked" : ""} onchange="savedAnswers.english['${skill}'][${i}]=${idx}" />
               ${o}
             </label>
@@ -674,7 +681,7 @@
         holder.innerHTML += `
           <div class="q-box">
             <div class="q-meta">${skill.toUpperCase()} • فقرة ${i + 1} من 20</div>
-            <div class="q-prompt">${item.q}</div>
+            <div class="q-prompt" dir="auto">${item.q}</div>
             ${bodyHtml}
           </div>
         `;
@@ -697,7 +704,7 @@
         }
         holder.innerHTML += `
           <div class="q-box">
-            <div class="q-prompt">${item.label}</div>
+            <div class="q-prompt" dir="auto">${item.label}</div>
             ${inputHtml}
           </div>
         `;
